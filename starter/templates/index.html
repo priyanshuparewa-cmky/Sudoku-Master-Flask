@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("sudoku-theme");
+      if (saved === "dark" || saved === "light") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (_) {}
+  </script>
+  <title>Sudoku Master</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='sudoku.css') }}">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Sudoku Master</h1>
+      <p class="subtitle">Clean Flask + Vanilla JS Puzzle Engine</p>
+    </div>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+      <span class="theme-icon" aria-hidden="true">🌙</span>
+    </button>
+  </header>
+
+  <main class="workspace">
+    <section class="board-panel" aria-label="Sudoku Board">
+      <div class="hud-bar">
+        <div class="difficulty-pills" role="group" aria-label="Difficulty level">
+          <button type="button" class="pill-btn" data-level="easy">Easy</button>
+          <button type="button" class="pill-btn is-active" data-level="medium">Medium</button>
+          <button type="button" class="pill-btn" data-level="hard">Hard</button>
+        </div>
+        <div class="stats">
+          <span class="stat-badge" aria-live="polite">⏱ <strong id="timer">00:00</strong></span>
+          <span class="stat-badge">💡 Hints: <strong id="hint-count">0</strong></span>
+        </div>
+      </div>
+
+      <div id="sudoku-board" class="sudoku-board" role="grid" aria-label="9 by 9 Sudoku grid"></div>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="control-panel">
+      <div class="card">
+        <h2>Number Pad</h2>
+        <div id="numpad" class="numpad" role="group" aria-label="Number input pad">
+          <button type="button" class="num-key" data-value="1">1</button>
+          <button type="button" class="num-key" data-value="2">2</button>
+          <button type="button" class="num-key" data-value="3">3</button>
+          <button type="button" class="num-key" data-value="4">4</button>
+          <button type="button" class="num-key" data-value="5">5</button>
+          <button type="button" class="num-key" data-value="6">6</button>
+          <button type="button" class="num-key" data-value="7">7</button>
+          <button type="button" class="num-key" data-value="8">8</button>
+          <button type="button" class="num-key" data-value="9">9</button>
+          <button type="button" class="num-key num-key-clear" data-value="0">Clear</button>
+        </div>
+
+        <div class="action-buttons">
+          <button id="btn-clue" type="button" class="btn btn-secondary">Hint</button>
+          <button id="btn-check" type="button" class="btn btn-secondary">Check Puzzle</button>
+          <button id="btn-new" type="button" class="btn btn-primary">New Game</button>
+        </div>
+      </div>
+
+      <div class="card leaderboard-card">
+        <h2>Top 10 Leaderboard</h2>
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Time</th>
+              <th>Level</th>
+              <th>Hints</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <tr><td colspan="5" class="lb-empty">No solved games yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="win-dialog" aria-labelledby="win-title">
+    <h1 id="win-title">Puzzle Solved!</h1>
+    <p class="win-stat-line">Time: <strong id="win-time">00:00</strong></p>
+    <p class="win-stat-line">Difficulty: <strong id="win-level">Medium</strong></p>
+    <p class="win-stat-line">Hints used: <strong id="win-hints">0</strong></p>
+    <form id="win-form" method="dialog">
+      <label for="player-name" class="field-label">Save score to leaderboard</label>
+      <input id="player-name" name="playerName" type="text" maxlength="24" placeholder="Your name" autofocus required>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary" formnovalidate>Close</button>
+        <button type="submit" value="save" class="btn btn-primary">Save Score</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='sudoku.js') }}"></script>
+</body>
+</html>

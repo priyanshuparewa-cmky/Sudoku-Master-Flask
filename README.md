@@ -24,17 +24,17 @@ local machine.
 1. Fork this repository to your GitHub account.
    (Use the **Fork** button on the top-right corner of the repository page.)
 
-2. Clone your forked repository to your local machine.
+2. Clone this repository to your local machine.
 
    ```bash
-   git clone https://github.com/<your-username>/github-copilot-python.git
+   git clone https://github.com/priyanshuparewa-cmky/Github-Repository-python.git
    ```
 
-3. Open a terminal window and navigate to the `github-copilot-python/starter`
+3. Open a terminal window and navigate to the `Github-Repository-python/starter`
    directory.
 
    ```bash
-   cd github-copilot-python/starter
+   cd Github-Repository-python/starter
    ```
 
    > **Hint:** If you get stuck anywhere in the set up, ask Copilot for help.
