@@ -27,14 +27,14 @@ local machine.
 2. Clone this repository to your local machine.
 
    ```bash
-   git clone https://github.com/priyanshuparewa-cmky/Github-Repository-python.git
+   git clone https://github.com/priyanshuparewa-cmky/Sudoku-Master-Flask.git
    ```
 
-3. Open a terminal window and navigate to the `Github-Repository-python/starter`
+3. Open a terminal window and navigate to the `Sudoku-Master-Flask/starter`
    directory.
 
    ```bash
-   cd Github-Repository-python/starter
+   cd Sudoku-Master-Flask/starter
    ```
 
    > **Hint:** If you get stuck anywhere in the set up, ask Copilot for help.
